@@ -1,0 +1,18 @@
+local plr = game.Players.LocalPlayer
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+
+-- Store original health
+local oldHealth = hum.Health
+
+-- Make you "unkillable" for 60s
+local god = hum.HealthChanged:Connect(function(newHealth)
+    if newHealth < oldHealth then
+        hum.Health = oldHealth
+    end
+end)
+
+-- After 60 seconds, disconnect
+task.delay(60, function()
+    god:Disconnect()
+end)
